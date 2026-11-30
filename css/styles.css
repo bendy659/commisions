@@ -214,6 +214,16 @@ html.motion-pending .tabbed-section {
     grid-column: 4;
 }
 
+.category-nav a:nth-child(2) {
+    justify-self: end;
+    margin-inline-end: clamp(0.25rem, 1.2vw, 1rem);
+}
+
+.category-nav a:nth-child(3) {
+    justify-self: start;
+    margin-inline-start: clamp(0.25rem, 1.2vw, 1rem);
+}
+
 .category-nav a {
     display: grid;
     min-height: 2.75rem;
@@ -425,8 +435,8 @@ html.motion-pending .tabbed-section {
     padding: 0.65rem 3.85rem 0.65rem 1rem;
     border: 2px solid var(--service-color);
     border-radius: 1rem;
-    background: color-mix(in srgb, var(--service-color) 21%, var(--panel-deep));
-    color: var(--ink);
+    background: color-mix(in srgb, var(--service-color) 33%, var(--panel-deep));
+    color: #f4f7ff;
     font: 800 clamp(1rem, 2vw, 1.25rem) / 1.25 "Unbounded", Arial, sans-serif;
     text-decoration: none;
     transition:
@@ -443,15 +453,15 @@ html.motion-pending .tabbed-section {
     height: 3.4rem;
     padding: 0.4rem;
     border-radius: 50%;
-    background: color-mix(in srgb, var(--service-color) 38%, var(--panel-deep));
+    background: color-mix(in srgb, var(--service-color) 62%, var(--panel-deep));
     fill: currentColor;
-    color: #b5c0cd;
+    color: #f1f7ff;
     transform: translateY(-50%);
 }
 
 .service-contact:hover,
 .service-contact:focus-visible {
-    background: color-mix(in srgb, var(--service-color) 35%, var(--panel-deep));
+    background: color-mix(in srgb, var(--service-color) 45%, var(--panel-deep));
 }
 
 .service-telegram {
@@ -987,8 +997,9 @@ html.motion-pending .tabbed-section {
 }
 
 .calculator-service.is-selected legend label {
-    background: #1a211b;
-    color: #c7ddca;
+    background: #244c30;
+    box-shadow: inset 0 0 0 1px #68ac77;
+    color: #effaf1;
 }
 
 .calculator-service-state {
@@ -999,7 +1010,8 @@ html.motion-pending .tabbed-section {
 }
 
 .calculator-service.is-selected .calculator-service-state {
-    color: #9fc6a5;
+    color: #beffca;
+    font-weight: 750;
 }
 
 .calculator-service-content {
@@ -1020,14 +1032,87 @@ html.motion-pending .tabbed-section {
 .calculator-service.is-selected > .calculator-service-content {
     max-height: 30rem;
     margin: 0.4rem 0.35rem 0.35rem;
+    overflow: visible;
     opacity: 1;
     pointer-events: auto;
     transform: translateY(0);
 }
 
 .calculator-fields {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(15.5rem, 1.25fr);
     gap: 0.75rem;
+    container-type: inline-size;
+}
+
+.calculator-fields > label {
+    align-content: space-between;
+}
+
+.calculator-detail {
+    position: relative;
+    display: grid;
+    gap: 0.4rem;
+}
+
+.calculator-detail-control {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.35rem;
+}
+
+.calculator-help {
+    min-width: 2.75rem;
+    border: 1px solid var(--green);
+    border-radius: 0.75rem;
+    background: var(--panel-deep);
+    color: #beffca;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.calculator-help:is(:hover, [aria-expanded="true"]) {
+    background: #244c30;
+}
+
+.calculator-help:focus-visible {
+    outline: 2px solid #beffca;
+    outline-offset: 2px;
+}
+
+.calculator-tooltip {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 100%;
+    width: min(25rem, 100cqi);
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--green);
+    border-radius: 0.75rem;
+    background: #171e18;
+    box-shadow: 0 0.5rem 1.5rem #0008;
+    color: var(--ink);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+}
+
+.calculator-tooltip p,
+.calculator-tooltip ul {
+    margin: 0;
+}
+
+.calculator-tooltip ul {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 0.65rem;
+    padding-inline-start: 1.15rem;
+}
+
+.calculator-formula {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.9rem;
 }
 
 .calculator-service input,
@@ -1475,6 +1560,16 @@ html.motion-pending .tabbed-section {
 
     .requirements-list {
         gap: 0.5rem;
+    }
+}
+
+@media (min-width: 801px) and (max-width: 1100px) {
+    .calculator-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .calculator-detail {
+        grid-column: 1 / -1;
     }
 }
 

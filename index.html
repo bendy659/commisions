@@ -632,7 +632,7 @@
                                 <dd data-price-key="animationPerSecond">15 ₽</dd>
                             </div>
                             <div>
-                                <dt>Детализация</dt>
+                                <dt>Разовая доплата за детализацию</dt>
                                 <dd data-price-key="animationDetailHigh" data-price-prefix="0–">0–500 ₽</dd>
                             </div>
                         </dl>
@@ -650,8 +650,7 @@
                 </div>
 
                 <p class="pricing-description">
-                    Итоговая цена зависит от длительности и детализации движения.
-                    Blender и Blockbench рассчитываются по одной формуле.
+                    Цена за одну анимацию = базовая стоимость + стоимость всех секунд + разовая доплата за детализацию.
                 </p>
             </section>
         </section>
@@ -764,14 +763,35 @@
                                 Длительность, секунд
                                 <input type="number" name="animation-duration" min="1" max="300" required value="5">
                             </label>
-                            <label>
-                                Детализация
-                                <select name="animation-detail">
-                                    <option value="0" data-price-key="animationDetailBasic" data-price-label="Базовая">Базовая · +0 ₽</option>
-                                    <option value="250" data-price-key="animationDetailMedium" data-price-label="Средняя">Средняя · +250 ₽</option>
-                                    <option value="500" data-price-key="animationDetailHigh" data-price-label="Высокая">Высокая · +500 ₽</option>
-                                </select>
-                            </label>
+                            <div class="calculator-detail">
+                                <label for="animation-detail">Детализация</label>
+                                <div class="calculator-detail-control">
+                                    <select id="animation-detail" name="animation-detail" aria-describedby="animation-price-formula">
+                                        <option value="0" data-price-key="animationDetailBasic" data-price-label="Базовая">Базовая · +0 ₽</option>
+                                        <option value="250" data-price-key="animationDetailMedium" data-price-label="Средняя">Средняя · +250 ₽</option>
+                                        <option value="500" data-price-key="animationDetailHigh" data-price-label="Высокая">Высокая · +500 ₽</option>
+                                    </select>
+                                    <button
+                                        class="calculator-help"
+                                        type="button"
+                                        aria-label="Что значит детализация"
+                                        aria-controls="animation-detail-help"
+                                        aria-describedby="animation-detail-help"
+                                        aria-expanded="false"
+                                    >?</button>
+                                </div>
+                                <div class="calculator-tooltip" id="animation-detail-help" role="tooltip" hidden>
+                                    <p>Чем выше детализация, тем аккуратнее движение. Возьмём ходьбу персонажа.</p>
+                                    <ul>
+                                        <li><strong>Базовая.</strong> Персонаж шагает. Нога может немного скользить по земле.</li>
+                                        <li><strong>Средняя.</strong> Исправляю заметное скольжение ног.</li>
+                                        <li><strong>Высокая.</strong> Точнее удерживаю ногу на земле и прорабатываю, как персонаж её ставит и поднимает.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <p class="calculator-formula" id="animation-price-formula">
+                                Цена за одну анимацию = базовая стоимость + стоимость всех секунд + разовая доплата за детализацию.
+                            </p>
                         </div>
                     </fieldset>
 

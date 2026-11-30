@@ -161,8 +161,8 @@ function updatePriceCalculator() {
 
         service.classList.toggle("is-selected", enabled);
         checkbox.setAttribute("aria-expanded", String(enabled));
-        state.textContent = enabled ? "Добавлено" : "Выбрать";
-        service.querySelectorAll('input:not([type="checkbox"]), select').forEach((control) => {
+        state.textContent = enabled ? "✓ Добавлено" : "Выбрать";
+        service.querySelectorAll('input:not([type="checkbox"]), select, button').forEach((control) => {
             control.disabled = !enabled;
         });
     });
@@ -463,6 +463,42 @@ reducedMotion.addEventListener("change", (event) => {
     root.classList.remove("motion-ready");
     finishSectionAnimations();
 });
+const detailHelpButton = priceCalculator.querySelector(".calculator-help");
+const detailHelp = document.querySelector("#animation-detail-help");
+const detailHelpArea = detailHelpButton.closest(".calculator-detail");
+let detailHelpPinned = false;
+
+function setDetailHelp(open) {
+    detailHelp.hidden = !open;
+    detailHelpButton.setAttribute("aria-expanded", String(open));
+}
+
+function closeDetailHelp() {
+    detailHelpPinned = false;
+    setDetailHelp(false);
+}
+
+detailHelpButton.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse" && !detailHelpButton.disabled) setDetailHelp(true);
+});
+detailHelpArea.addEventListener("pointerleave", () => {
+    if (!detailHelpPinned && !detailHelpButton.matches(":focus-visible")) setDetailHelp(false);
+});
+detailHelpButton.addEventListener("focus", () => {
+    if (detailHelpButton.matches(":focus-visible")) setDetailHelp(true);
+});
+detailHelpButton.addEventListener("blur", closeDetailHelp);
+detailHelpButton.addEventListener("click", () => {
+    detailHelpPinned = !detailHelpPinned;
+    setDetailHelp(detailHelpPinned);
+});
+document.addEventListener("pointerdown", (event) => {
+    if (!detailHelpArea.contains(event.target) && !detailHelp.hidden) closeDetailHelp();
+});
+priceCalculator.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !detailHelp.hidden) closeDetailHelp();
+});
+
 priceCalculator.addEventListener("input", updatePriceCalculator);
 priceCalculator.addEventListener("change", updatePriceCalculator);
 portfolioLightbox.addEventListener("click", closePortfolioLightbox);
