@@ -1,0 +1,16 @@
+:root {
+    color-scheme: dark;
+    --background: #090a09ff;
+    --panel: #121412ff;
+    --line: #343934ff;
+    --ink: #ffffffff;
+    --muted: #9aa19aff;
+    --red: #b84f4fff;
+    --green: #609a69ff;
+    --rim: linear-gradient(90deg, var(--red), var(--green));
+    --link: #4ade80ff;
+    --nickname-red: #ff0000ff;
+    --nickname-green: #00ff00ff;
+    --telegram: #2aabeeff;
+    --discord: #7480ffff;
+}

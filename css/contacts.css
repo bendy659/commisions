@@ -1,0 +1,51 @@
+.contact-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.contact-button {
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    width: 3.75rem;
+    aspect-ratio: 1;
+    border: 2px solid color-mix(in srgb, currentColor 55%, var(--panel));
+    border-radius: 1.125rem;
+    background: var(--panel);
+}
+
+.contact-button--telegram {
+    color: var(--telegram);
+    --icon: url("../assets/images/branding/telegram.svg");
+}
+
+.contact-button--discord {
+    color: var(--discord);
+    --icon: url("../assets/images/branding/discord.svg");
+}
+
+.contact-button::before {
+    content: "";
+    width: 58%;
+    aspect-ratio: 1;
+    background: currentColor;
+    mask: var(--icon) center / contain no-repeat;
+}
+
+.contact-button:is(:hover, :focus-visible, :active) {
+    border-color: color-mix(in srgb, currentColor 75%, var(--ink));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .contact-button {
+        transition: border-color 180ms ease-out;
+    }
+
+    .contact-button::before {
+        transition: transform 180ms ease-out;
+    }
+
+    .contact-button:is(:hover, :focus-visible, :active)::before {
+        transform: scale(1.18);
+    }
+}

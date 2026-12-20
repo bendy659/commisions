@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Playground · Палитра и анимации</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&amp;family=Unbounded:wght@700;800&amp;display=swap">
+    <link rel="stylesheet" href="../css/colors.css">
+    <link rel="stylesheet" href="../css/contacts.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="../js/header.js" defer></script>
+    <script src="palette.js" defer></script>
+</head>
+<body>
+    <main>
+        <header>
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="currentColor" aria-hidden="true">
+                <circle cx="6" cy="6" r="5"/><circle cx="20" cy="6" r="5"/>
+                <circle cx="6" cy="20" r="5"/><path d="M20 13L26 20L20 26L14 20Z"/>
+            </svg>
+            Playground
+        </header>
+        <h1>Палитра цветов сайта</h1>
+        <ul class="palette">
+            <li style="--sample: var(--background)">Фон страницы</li>
+            <li style="--sample: var(--panel)">Панели</li>
+            <li style="--sample: var(--ink)">Основной текст</li>
+            <li style="--sample: var(--muted)">Вторичный текст</li>
+            <li style="--sample: var(--line)">Границы</li>
+            <li style="--sample: var(--red)">Красный</li>
+            <li style="--sample: var(--green)">Зелёный</li>
+            <li style="--sample: var(--link)">Акцент ссылок</li>
+            <li style="--sample: var(--nickname-red)">Красный для ника</li>
+            <li style="--sample: var(--nickname-green)">Зелёный для ника</li>
+            <li style="--sample: var(--telegram)">Telegram</li>
+            <li style="--sample: var(--discord)">Discord</li>
+        </ul>
+
+        <h2>Демонстрация</h2>
+        <section id="header" aria-labelledby="header-title">
+            <h3 id="header-title">Шапка сайта</h3>
+            <nav class="site-nav" aria-label="Разделы портфолио">
+                <button type="button" class="site-nav-toggle" aria-label="Меню портфолио" aria-expanded="false" aria-controls="nav-left nav-right">
+                    <span class="site-nav-panel" aria-hidden="true"></span>
+                    <img src="../assets/images/branding/header.png" width="256" height="256" alt="">
+                </button>
+                <div class="site-nav-group" id="nav-left" inert>
+                    <button type="button" aria-pressed="false">Рендеры</button>
+                    <button type="button" aria-pressed="false">Анимации</button>
+                </div>
+                <div class="site-nav-group" id="nav-right" inert>
+                    <button type="button" aria-pressed="false">Модели</button>
+                    <button type="button" aria-pressed="false">Калькулятор</button>
+                </div>
+            </nav>
+        </section>
+
+        <section id="contacts" aria-labelledby="contacts-title">
+            <h3 id="contacts-title">Кнопки связи</h3>
+            <div class="contact-buttons">
+                <a class="contact-button contact-button--telegram" href="https://t.me/bendy659" aria-label="Написать в Telegram"></a>
+                <a class="contact-button contact-button--discord" href="https://discord.com/users/696644816649584681" aria-label="Написать в Discord"></a>
+            </div>
+        </section>
+
+        <section id="welcome" aria-labelledby="preview-title">
+            <div class="preview-heading">
+                <h3 id="preview-title">Приветствие</h3>
+                <button type="button" class="replay" hidden>Повторить анимацию</button>
+            </div>
+            <iframe src="previous.html#preview-welcome" title="Приветствие из прототипа"></iframe>
+        </section>
+
+        <section class="demo">
+            <h3>Перед заказом</h3>
+            <p>Общие условия действуют для рендеров, моделей и анимаций.</p>
+            <div class="cards">
+                <article>
+                    <h4>Что требуется от вас</h4>
+                    <p>Как можно точнее опишите задачу, приложите референсы и укажите формат, технические требования и важную дату, если она есть.</p>
+                </article>
+                <article>
+                    <h4>Как проходит работа</h4>
+                    <p>Я могу задать дополнительные вопросы для лучшего понимания задачи. По вашему желанию буду присылать промежуточный прогресс.</p>
+                </article>
+                <article>
+                    <h4>Правки</h4>
+                    <p>Небольшие корректировки в рамках согласованной задачи бесплатны. Крупные изменения уже утверждённой работы оплачиваются отдельно.</p>
+                </article>
+                <article>
+                    <h4>Сроки и гарантия</h4>
+                    <p>Я работаю в спокойном темпе и иногда могу затянуть выполнение, поэтому называю срок с запасом. Свои ошибки бесплатно исправляю в течение 7 дней после сдачи.</p>
+                </article>
+            </div>
+        </section>
+
+        <h2>Анимации</h2>
+        <p>Нажмите на карточку, чтобы запустить анимацию блока.</p>
+        <div class="animations">
+            <button type="button" data-motion="fade">Появление</button>
+            <button type="button" data-motion="slide">Сдвиг сбоку</button>
+            <button type="button" data-motion="rise">Подъём</button>
+            <button type="button" data-motion="zoom">Увеличение</button>
+            <button type="button" data-motion="bounce">Отскок</button>
+            <button type="button" data-motion="flip">Переворот</button>
+        </div>
+    </main>
+</body>
+</html>

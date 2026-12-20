@@ -1,0 +1,191 @@
+.site-nav {
+    --avatar-size: min(12vw, 7.5rem);
+    display: grid;
+    grid-template-columns: 1fr var(--avatar-size) 1fr;
+    align-items: center;
+    width: min(100%, 59rem);
+    --bar-height: min(9vw, 5.875rem);
+    height: var(--bar-height);
+    margin: 0 auto calc(var(--avatar-size) / 2);
+    position: relative;
+    color: var(--muted);
+    font: 900 clamp(1rem, 2.2vw, 1.4375rem)/1.25 "Arial Black", Onest, Arial, sans-serif;
+}
+
+.site-nav-group {
+    position: relative;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    pointer-events: none;
+    transition: opacity 120ms ease-out 110ms, transform 170ms ease-out 90ms;
+}
+
+.site-nav-group:last-child {
+    grid-column: 3;
+}
+
+.site-nav-group[inert] {
+    opacity: 0;
+    transform: translateX(18%);
+    transition: opacity 75ms ease-out, transform 100ms ease-in;
+}
+
+.site-nav-group:last-child[inert] {
+    transform: translateX(-18%);
+}
+
+.site-nav-group button {
+    pointer-events: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.site-nav-group button:is(:hover, :focus-visible) {
+    color: var(--ink);
+}
+
+.site-nav-group button:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 4px;
+}
+
+.site-nav-group button[aria-pressed="true"] {
+    color: var(--link);
+}
+
+.site-nav-toggle {
+    --lift: calc((var(--bar-height) - 4px) * 0.35);
+    --slide: 220ms ease;
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    pointer-events: none;
+    cursor: pointer;
+}
+
+.site-nav-panel {
+    pointer-events: auto;
+    position: absolute;
+    inset: 0;
+    margin-inline: auto;
+    width: calc(1.8 * var(--avatar-size));
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 100vmax;
+    background: linear-gradient(var(--panel), var(--panel)) padding-box,
+                var(--rim) border-box;
+    transition: width 190ms ease-in-out;
+}
+
+.site-nav-toggle:is(:hover, :focus-visible) .site-nav-panel {
+    width: calc(2.15 * var(--avatar-size));
+}
+
+.site-nav-toggle[aria-expanded="true"] {
+    --lift: 0px;
+}
+
+.site-nav-toggle[aria-expanded="true"] .site-nav-panel {
+    width: 100%;
+    transition: width 240ms cubic-bezier(.22, .8, .25, 1);
+}
+
+/* Continue the bar's gradient only below its lower edge. */
+.site-nav-panel::after {
+    content: "";
+    position: absolute;
+    inset: 100% -2px auto;
+    height: 100%;
+    background: var(--rim);
+    clip-path: circle(calc(var(--avatar-size) / 2) at 50% calc(-1 * var(--lift)));
+    transition: clip-path var(--slide);
+}
+
+.site-nav-toggle img {
+    pointer-events: auto;
+    position: absolute;
+    z-index: 1;
+    top: calc(100% - 2px);
+    left: 50%;
+    transform: translate3d(-50%, calc(-50% - var(--lift)), 0);
+    display: block;
+    width: calc(var(--avatar-size) - 4px);
+    height: auto;
+    padding: 4px;
+    border-radius: 50%;
+    background: var(--panel);
+    transition: transform var(--slide);
+}
+
+.site-nav-toggle:focus-visible {
+    outline: none;
+}
+
+.site-nav-toggle:focus-visible .site-nav-panel {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+}
+
+.site-nav-toggle.hint .site-nav-panel::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border: 2px solid transparent;
+    border-radius: inherit;
+    background: var(--rim) border-box;
+    mask: linear-gradient(black 0 0) padding-box, linear-gradient(black 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: menu-hint 700ms ease-out 150ms infinite both;
+}
+
+@keyframes menu-hint {
+    from { opacity: 0; }
+    20% { opacity: 0.85; }
+    to { opacity: 0; transform: scale(1.32, 1.45); }
+}
+
+@media (max-width: 44rem) {
+    .site-nav {
+        --avatar-size: clamp(4.5rem, 21vw, 7rem);
+        --bar-height: 5.5rem;
+        margin-bottom: calc(var(--avatar-size) / 4);
+        font-size: clamp(0.75rem, 3.7vw, 1.125rem);
+    }
+
+    .site-nav-group {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .site-nav-panel {
+        border-radius: 2rem;
+    }
+
+    .site-nav-toggle img {
+        padding: 2px;
+    }
+
+    .site-nav .site-nav-toggle[aria-expanded="true"] {
+        --lift: calc((var(--bar-height) - 4px) * 0.28);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-nav .site-nav-toggle .site-nav-panel, .site-nav-toggle img, .site-nav-panel::after,
+    .site-nav .site-nav-group {
+        transition: none;
+    }
+
+    .site-nav-toggle.hint .site-nav-panel::before {
+        animation: none;
+        display: none;
+    }
+}

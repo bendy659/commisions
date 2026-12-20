@@ -1,0 +1,291 @@
+.greeting {
+    --radius: clamp(3rem, min(9vw, 11svh), 5.5rem);
+    --rim-width: 2px;
+    position: relative;
+    width: min(100%, var(--card-width));
+    container-type: inline-size;
+    padding-top: var(--radius);
+}
+
+.greeting::before {
+    content: "";
+    position: absolute;
+    top: var(--radius);
+    left: 50%;
+    translate: -50% 0;
+    width: 100%;
+    height: calc(100% - var(--radius));
+    border: var(--rim-width) solid transparent;
+    box-sizing: border-box;
+    border-radius: min(8vw, 4rem);
+    background: linear-gradient(var(--panel), var(--panel)) padding-box,
+                var(--rim) border-box;
+}
+
+.avatar, .hand, .ripples {
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+}
+
+.avatar {
+    top: 0;
+    width: calc(2 * var(--radius));
+    height: auto;
+    border-radius: 50%;
+    padding: var(--rim-width);
+    background: var(--rim);
+    z-index: 1;
+}
+
+.hand {
+    top: calc(2.1 * var(--radius));
+    font: var(--radius)/1.2 "Segoe UI Emoji", "Apple Color Emoji", sans-serif;
+    transform-origin: 75% 85%;
+    opacity: 0;
+}
+
+.message {
+    position: relative;
+    font-size: clamp(1rem, 2.2cqi, 1.9375rem);
+    padding: calc(var(--radius) + 1.25rem) clamp(1.25rem, 6vw, 5rem) clamp(2rem, 5vw, 4rem);
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(1.4rem, 4.65cqi, 3.75rem);
+    line-height: 1.2;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.hello, .intro {
+    display: inline-block;
+}
+
+.nickname {
+    display: inline-block;
+    filter: url("#nickname-outline");
+    white-space: nowrap;
+    background: linear-gradient(90deg,
+        var(--nickname-red) 10%, var(--nickname-green) 40% 60%, var(--nickname-red) 90%
+    ) 0 0 / 200% 100%;
+    background-clip: text;
+    color: transparent;
+}
+
+.wolf {
+    font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Emoji", sans-serif;
+    font-variant-emoji: text;
+    font-weight: normal;
+}
+
+.service {
+    color: var(--link);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+}
+
+.welcome-footer {
+    display: grid;
+    container-type: inline-size;
+    grid-template-columns: 1.08fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 0.75rem clamp(0.75rem, 4vw, 3rem);
+    margin-top: 1.5rem;
+    line-height: 1.3;
+    text-wrap: balance;
+}
+
+.contact-group, .welcome-footer .availability:not([hidden]) {
+    display: grid;
+    grid-row: 1 / 3;
+    grid-template-rows: subgrid;
+}
+
+.welcome-footer .availability {
+    text-align: right;
+}
+
+.welcome-footer .availability strong {
+    display: grid;
+    place-items: center;
+    justify-self: end;
+    padding-inline: 3cqi;
+    border: var(--rim-width) solid currentColor;
+    border-radius: 1.125rem;
+    color: var(--link);
+    font-size: min(6cqi, 2.5rem);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.availability.outside-hours strong {
+    color: #ff6b6b;
+}
+
+@media (max-width: 23rem) {
+    .message {
+        padding-inline: 1rem;
+    }
+
+    .welcome-footer,
+    .welcome-footer .contact-buttons {
+        gap: 0.5rem;
+    }
+
+    .welcome-footer .contact-button {
+        width: 2.75rem;
+    }
+}
+
+.message p {
+    margin: 1em 0 0;
+    text-align: justify;
+    text-align-last: justify;
+    text-wrap: balance;
+    hyphens: auto;
+}
+
+@media (min-width: 59rem) and (max-height: 57rem) {
+    .greeting {
+        --radius: clamp(3rem, 8svh, 5.5rem);
+    }
+
+    .message {
+        padding-block: calc(var(--radius) + 1rem) 4svh;
+        line-height: 1.4;
+    }
+
+    .message p, .welcome-footer {
+        margin-top: .65em;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .ripples {
+        top: 0;
+        width: calc(2 * var(--radius));
+        aspect-ratio: 1;
+    }
+
+    .ripples::before, .ripples::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: var(--rim);
+        mask: radial-gradient(closest-side, transparent 96%, black 98%);
+        animation: ripple 480ms ease-out 240ms both;
+    }
+
+    .ripples::after {
+        animation-delay: 360ms;
+        animation-duration: 360ms;
+    }
+
+    .greeting {
+        --duration: 3.6s;
+        animation: lift var(--duration) ease-in-out;
+    }
+
+    .avatar {
+        animation: pop 720ms ease-out;
+    }
+
+    .greeting::before {
+        animation: unfold var(--duration) ease-in-out;
+    }
+
+    .hand {
+        animation: wave var(--duration) ease-in-out;
+    }
+
+    .hello {
+        animation: reveal 400ms ease-out calc(var(--duration) - 400ms) backwards;
+    }
+
+    .intro {
+        animation: reveal 400ms ease-out var(--duration) backwards;
+    }
+
+    .nickname {
+        animation: scroll-colors 2.5s linear var(--duration) infinite;
+    }
+
+    .message p, .contact-group, .welcome-footer .availability {
+        animation: reveal 450ms ease-out calc(var(--duration) + var(--delay)) backwards;
+    }
+
+    .message p {
+        --delay: 900ms;
+    }
+
+    .message p + p {
+        --delay: 1600ms;
+    }
+
+    .contact-group {
+        --delay: 2300ms;
+    }
+
+    .welcome-footer .availability {
+        --delay: 2460ms;
+    }
+}
+
+@keyframes scroll-colors {
+    to { background-position: -200% 0; }
+}
+
+@keyframes ripple {
+    from { transform: scale(0.9); opacity: 0; }
+    25% { opacity: 0.8; }
+    to { transform: scale(1.8); opacity: 0; }
+}
+
+@keyframes pop {
+    from { transform: scale(0); }
+    55% { transform: scale(1.15); }
+    78% { transform: scale(0.94); }
+    to { transform: scale(1); }
+}
+
+@keyframes lift {
+    0%, 20% { transform: translateY(calc(50% - var(--radius) - var(--offset))); }
+    35%, 68% { transform: translateY(calc(50% - 1.75 * var(--radius) - var(--offset))); }
+    91%, 100% { transform: translateY(0); }
+}
+
+@keyframes unfold {
+    0%, 19% { opacity: 0; }
+    20%, 100% { opacity: 1; }
+    0%, 20% {
+        width: calc(1.5 * var(--radius));
+        height: 0;
+        border-radius: 0 0 var(--radius) var(--radius);
+    }
+    35%, 68% {
+        width: calc(1.5 * var(--radius));
+        height: calc(2.5 * var(--radius));
+        border-radius: 0 0 var(--radius) var(--radius);
+    }
+    91%, 100% {
+        width: 100%;
+        height: calc(100% - var(--radius));
+        border-radius: min(8vw, 4rem);
+    }
+}
+
+@keyframes wave {
+    0%, 32%, 69%, 100% { opacity: 0; transform: scale(0.5); }
+    38%, 50%, 62% { opacity: 1; transform: rotate(14deg); }
+    44%, 56% { opacity: 1; transform: rotate(-18deg); }
+}
+
+@keyframes reveal {
+    from { visibility: hidden; opacity: 0; transform: translateY(0.75rem); }
+    to { visibility: visible; opacity: 1; transform: translateY(0); }
+}

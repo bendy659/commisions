@@ -3,816 +3,450 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Портфолио аниматора и 3D-художника.">
-    <title>_BENDY659_ — Портфолио</title>
-    <link rel="icon" href="assets/images/branding/favicon.png" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;family=Unbounded:wght@600;700;800&amp;display=swap"
-        rel="stylesheet"
-    >
-    <script>document.documentElement.classList.add("motion-pending");</script>
-    <link rel="stylesheet" href="css/styles.css">
-    <script src="js/script.js" defer></script>
+    <meta name="theme-color" content="#0c0d0f">
+    <meta name="description" content="Портфолио _BENDY659_. Рендеры, превью, модели и анимации для Minecraft на заказ. Примеры работ, условия и расчёт стоимости.">
+    <title>_BENDY659_ — 3D-графика для Minecraft</title>
+    <link rel="icon" href="assets/images/branding/favicon.png">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/unbounded/unbounded-cyrillic-wght-normal.woff2">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/onest/onest-cyrillic-wght-normal.woff2">
+    <link rel="stylesheet" href="css/colors.css">
+    <link rel="stylesheet" href="css/portfolio.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/contacts.css">
+    <link rel="stylesheet" href="css/greeting.css">
+    <link rel="stylesheet" href="css/signature.css">
+    <script defer src="js/texts.js"></script>
+    <script defer src="js/header.js"></script>
+    <script defer src="js/availability.js"></script>
+    <script defer src="js/portfolio.js"></script>
+    <script defer src="js/calculator.js"></script>
 </head>
-<body>
+<body id="top">
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="symbols">
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></symbol>
+        <symbol id="i-left" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol>
+        <symbol id="i-right" viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></symbol>
+        <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor" stroke-linejoin="round"/></symbol>
+        <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
+        <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m4 18 5-4 3 2 4-5 5 5"/></symbol>
+        <symbol id="i-calculator" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 7h8m-8 5h.2m3.7 0h.2m3.7 0h.2m-8 5h.2m3.7 0h.2m3.7 0h.2" stroke-linecap="round"/></symbol>
+        <symbol id="i-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+        <symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+        <symbol id="i-logo" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 7.5 11 12v10l-9-5z"/><path fill="var(--green)" stroke="none" d="M22 7.5 13 12v10l9-5z"/><path fill="currentColor" stroke="none" d="M2 5.5 11.9.5l4.3 2.2-9.8 5z"/><path fill="var(--green)" stroke="none" d="m8 8.5 9.9-5 4.1 2-10 5z"/></symbol>
+    </svg>
+    <a class="skip" href="#works">К портфолио</a>
+    <div class="backdrop" aria-hidden="true">
+        <img src="assets/images/portfolio/animations/blender/posters/image_2.webp" alt="">
+    </div>
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+        <defs>
+            <filter id="nickname-outline" color-interpolation-filters="sRGB">
+                <feMorphology operator="dilate" radius="1.5"/>
+                <feComponentTransfer>
+                    <feFuncR type="linear" slope="0.36"/>
+                    <feFuncG type="linear" slope="0.36"/>
+                    <feFuncB type="linear" slope="0.36"/>
+                </feComponentTransfer>
+                <feMerge>
+                    <feMergeNode/>
+                    <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+            </filter>
+        </defs>
+    </svg>
     <header class="site-header">
-        <a class="home-link" href="#welcome" aria-label="Вернуться к приветствию">
-            <img src="assets/images/branding/header.png" alt="">
-        </a>
-
-        <nav class="category-nav" aria-label="Основная навигация">
-            <a href="#renders">Рендеры</a>
-            <a href="#models">Модели</a>
-            <a href="#animations">Анимации</a>
-            <a href="#contact" aria-label="Связь и калькулятор">Связь</a>
+        <nav class="site-nav" aria-label="Разделы портфолио">
+            <button type="button" class="site-nav-toggle" aria-label="Меню портфолио" aria-expanded="false" aria-controls="nav-left nav-right">
+                <span class="site-nav-panel" aria-hidden="true"></span>
+                <img src="assets/images/branding/header.png" width="256" height="256" alt="">
+            </button>
+            <div class="site-nav-group" id="nav-left">
+                <a href="#works">Работы</a>
+                <a href="#guide">Условия</a>
+            </div>
+            <div class="site-nav-group" id="nav-right">
+                <a href="#services">Услуги</a>
+                <a href="#calculator">Калькулятор</a>
+            </div>
         </nav>
     </header>
-
     <main>
-        <section class="welcome" id="welcome">
-            <div class="welcome-card" aria-labelledby="welcome-title">
-                <div class="media-frame">
-                    <img
-                        class="media-placeholder"
-                        src="assets/images/branding/header.png"
-                        alt="Аватар BENDY659"
-                    >
-                </div>
-
-                <div class="identity" aria-label="Автор портфолио: BENDY659">
-                    <span class="nickname">_BENDY659_</span>
-                    <span class="wolf" aria-hidden="true">🐺︎</span>
-                </div>
-
-                <div class="intro">
+        <section class="welcome" aria-labelledby="welcome-title">
+            <div class="scene" aria-hidden="true">
+                <img src="assets/images/portfolio/renders/optimized/image_2.webp" alt="" fetchpriority="high">
+            </div>
+                <div class="greeting">
+                    <span class="ripples" aria-hidden="true"></span>
+                    <img class="avatar" src="assets/images/hero/hello.webp" alt="Аватар автора" width="256" height="256">
+                    <span class="hand" aria-hidden="true">👋</span>
                     <div class="message">
                         <h1 id="welcome-title">
-                            Привет! <span class="waving-hand" aria-hidden="true">👋</span>
+                            <span class="hello" data-copy="hello">Привет!</span>
+                            <span class="intro">Я <span class="nickname">_BENDY659_ <span class="wolf" aria-hidden="true">🐺&#xFE0E;</span></span></span>
                         </h1>
-
-                        <div class="message-copy">
-                            <p>
-                                Я занимаюсь заказами для Minecraft по категориям:
-                                «Рендеры», «Модели» и «Анимации» — в частности,
-                                в Blockbench (GeckoLib) и Blender.
-                            </p>
-                            <p>
-                                Я продолжаю развиваться, поэтому берусь за задачи,
-                                которые соответствуют моему опыту и возможностям 😄
-                            </p>
-                            <p>По всем заказам и вопросам пишите мне удобным способом:</p>
-                            <div class="welcome-contact-links" aria-label="Способы связи">
-                                <a class="service-contact service-telegram" href="https://t.me/bendy659" aria-label="Telegram: @bendy659">
-                                    Telegram
-                                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                                        <path d="M21.6 3.3 3.1 10.4c-1.3.5-1.3 1.2-.2 1.6l4.7 1.5 1.8 5.5c.2.7.1 1 .7 1 .5 0 .8-.2 1.1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.8-.9l3.1-14.8c.3-1.3-.5-1.9-1.8-1.3ZM9 13l9.4-6c.5-.3.9-.1.5.3l-7.8 7.1-.3 3.4L9 13Z"/>
-                                    </svg>
-                                </a>
-                                <a class="service-contact service-discord" href="https://discord.com/users/696644816649584681" aria-label="Discord: @bendy659">
-                                    Discord
-                                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                                        <path fill-rule="evenodd" d="M5.5 6.2a17 17 0 0 1 4-1.3l.5 1a14 14 0 0 1 4 0l.5-1a17 17 0 0 1 4 1.3 17 17 0 0 1 3 10 16 16 0 0 1-4.9 2.5l-1-1.5a11 11 0 0 0 2-1.1 14 14 0 0 1-11.2 0 11 11 0 0 0 2 1.1l-1 1.5a16 16 0 0 1-4.9-2.5 17 17 0 0 1 3-10ZM7.5 12.1a1.5 1.7 0 1 0 3 0 1.5 1.7 0 1 0-3 0Zm6 0a1.5 1.7 0 1 0 3 0 1.5 1.7 0 1 0-3 0Z"/>
-                                    </svg>
-                                </a>
+                        <div class="order-status" hidden></div>
+                        <p><span data-copy="start">Делаю</span> <a class="service" data-copy="renderLink" data-examples="render" href="#works">рендеры</a>, <a class="service" data-copy="modelLink" data-examples="model" href="#works">модели</a> и <a class="service" data-copy="animationLink" data-examples="animation" href="#works">анимации</a> <span data-copy="tools">для Minecraft на заказ. Работаю в Blender и Blockbench, анимирую для GeckoLib.</span></p>
+                        <p data-copy="bio">Продолжаю осваивать новые приёмы и берусь за задачи, которые соответствуют моему опыту и возможностям 😄</p>
+                        <div class="welcome-footer">
+                            <div class="contact-group">
+                                <span class="contact-label" data-copy="contactLabel">Связаться со мной</span>
+                                <div class="contact-buttons">
+                                    <a class="contact-button contact-button--telegram" href="https://t.me/bendy659" aria-label="Написать в Telegram"></a>
+                                    <a class="contact-button contact-button--discord" href="https://discord.com/users/696644816649584681" aria-label="Написать в Discord"></a>
+                                </div>
                             </div>
-                            <p class="timezone">
-                                Обычно онлайн по вашему времени:
-                                <span class="local-time">
-                                    <span id="visitor-availability">определяю…</span>
-                                </span>
-                            </p>
+                            <div class="availability" hidden>
+                                <span>Обычно онлайн по вашему времени</span>
+                                <strong id="local-hours"></strong>
+                            </div>
                         </div>
                     </div>
                 </div>
+            <div class="cover-tools">
+                <a class="explore" href="#works">Смотреть работы <svg aria-hidden="true" class="icon"><use href="#i-down"/></svg></a>
+                <span class="cover-progress" aria-hidden="true" hidden></span>
             </div>
         </section>
 
-        <section class="order-guide tabbed-section" aria-labelledby="order-guide-title">
-            <div class="category-shell" aria-hidden="true"></div>
-            <header class="category-heading">
-                <div class="category-tab">
-                    <h2 class="category-title" id="order-guide-title">Перед заказом</h2>
+        <section class="guide" id="guide" aria-labelledby="guide-title">
+            <div class="guide-stage">
+                <h2 data-copy="guide-title" id="guide-title">Перед заказом</h2>
+                <div class="order-cards">
+                        <article data-background="assets/images/portfolio/animations/blender/posters/image_2.webp">
+                            <h3><span data-copy="briefTitle">Что требуется от вас</span></h3>
+                            <span class="card-art" aria-hidden="true"><span>🤔</span></span>
+                            <p data-copy="brief">Как можно точнее опишите задачу, приложите референсы и укажите формат, технические требования и важную дату, если она есть.</p>
+                        </article>
+                        <article data-background="assets/images/portfolio/animations/blender/posters/image_1.webp">
+                            <h3><span data-copy="processTitle">Как проходит работа</span></h3>
+                            <span class="card-art" aria-hidden="true"><span>💬</span></span>
+                            <p data-copy="process">До начала работы уточню детали, согласую с вами цену и срок. По вашему желанию буду присылать промежуточные версии.</p>
+                        </article>
+                        <article data-background="assets/images/portfolio/animations/blender/posters/frame_0.webp">
+                            <h3><span data-copy="changesTitle">Правки</span></h3>
+                            <span class="card-art" aria-hidden="true"><span>✏️</span></span>
+                            <p data-copy="changes">Небольшие корректировки в рамках согласованной задачи бесплатны. Крупные изменения уже утверждённой работы оплачиваются отдельно.</p>
+                        </article>
+                        <article data-background="assets/images/portfolio/animations/blender/posters/image_3.webp">
+                            <h3><span data-copy="termsTitle">Сроки и гарантия</span></h3>
+                            <span class="card-art" aria-hidden="true"><span>⏳</span></span>
+                            <p data-copy="terms">Работаю в спокойном темпе и оцениваю срок с запасом. Свои ошибки исправляю бесплатно в течение 7 дней после сдачи.</p>
+                        </article>
                 </div>
-                <p>Общие условия действуют для рендеров, моделей и анимаций.</p>
-            </header>
-
-            <div class="guide-grid">
-                <article class="guide-card section-cell">
-                    <h3>Что требуется от вас</h3>
-                    <p>
-                        Как можно точнее опишите задачу, приложите референсы
-                        и укажите формат, технические требования и важную дату, если она есть.
-                    </p>
-                </article>
-
-                <article class="guide-card section-cell">
-                    <h3>Как проходит работа</h3>
-                    <p>
-                        Я могу задать дополнительные вопросы для лучшего понимания задачи.
-                        По вашему желанию буду присылать промежуточный прогресс.
-                    </p>
-                </article>
-
-                <article class="guide-card section-cell">
-                    <h3>Правки</h3>
-                    <p>
-                        Небольшие корректировки в рамках согласованной задачи бесплатны.
-                        Крупные изменения уже утверждённой работы оплачиваются отдельно.
-                    </p>
-                </article>
-
-                <article class="guide-card section-cell">
-                    <h3>Сроки и гарантия</h3>
-                    <p>
-                        Я работаю в спокойном темпе и иногда могу затянуть выполнение,
-                        поэтому называю срок с запасом. Свои ошибки бесплатно исправляю
-                        в течение 7 дней после сдачи.
-                    </p>
-                </article>
+                <div class="guide-controls" hidden>
+                    <button class="round" data-direction="-1" aria-label="Предыдущая карточка"><svg aria-hidden="true" class="icon"><use href="#i-left"/></svg></button>
+                    <span></span>
+                    <button class="round" data-direction="1" aria-label="Следующая карточка"><svg aria-hidden="true" class="icon"><use href="#i-right"/></svg></button>
+                </div>
             </div>
         </section>
 
-        <section
-            class="portfolio-section tabbed-section renders-section"
-            id="renders"
-            aria-labelledby="renders-title"
-            data-gallery
-            data-gallery-item-label="Рендер"
-        >
-            <div class="category-shell" aria-hidden="true"></div>
-            <header class="category-heading">
-                <div class="category-tab">
-                    <h2 class="category-title" id="renders-title">Рендеры</h2>
-                </div>
-                <p>Листайте ленту или нажмите на работу, чтобы рассмотреть её полностью.</p>
-            </header>
-
-            <div class="render-gallery">
-                <div
-                    class="render-strip"
-                    tabindex="0"
-                    aria-label="Горизонтальная галерея рендеров"
-                    data-render-strip
-                >
-                    <div class="render-track" data-render-track>
-                    <button class="render-card" type="button" aria-label="Открыть рендер 1 из 7">
-                        <img
-                            src="assets/images/portfolio/renders/optimized/image_0.webp"
-                            alt="Рендер 1"
-                            width="1536"
-                            height="1536"
-                            loading="lazy"
-                            decoding="async"
-                        >
-                    </button>
-                    <button class="render-card" type="button" aria-label="Открыть рендер 2 из 7">
-                        <img
-                            src="assets/images/portfolio/renders/optimized/image_1.webp"
-                            alt="Рендер 2"
-                            width="1920"
-                            height="1080"
-                            loading="lazy"
-                            decoding="async"
-                        >
-                    </button>
-                    <button class="render-card" type="button" aria-label="Открыть рендер 3 из 7">
-                        <img
-                            src="assets/images/portfolio/renders/optimized/image_2.webp"
-                            alt="Рендер 3"
-                            width="1920"
-                            height="1012"
-                            loading="lazy"
-                            decoding="async"
-                        >
-                    </button>
-                    <button class="render-card" type="button" aria-label="Открыть рендер 4 из 7">
-                        <img
-                            src="assets/images/portfolio/renders/optimized/image_3.webp"
-                            alt="Рендер 4"
-                            width="1080"
-                            height="1080"
-                            loading="lazy"
-                            decoding="async"
-                        >
-                    </button>
-                    <button class="render-card" type="button" aria-label="Открыть рендер 5 из 7">
-                        <img
-                            src="assets/images/portfolio/renders/optimized/image_4.webp"
-                            alt="Рендер 5"
-                            width="1920"
-                            height="1080"
-                            loading="lazy"
-                            decoding="async"
-                        >
-                    </button>
-                    <button class="render-card" type="button" aria-label="Открыть рендер 6 из 7">
-                        <img
-                            src="assets/images/portfolio/renders/optimized/image_5.webp"
-                            alt="Рендер 6"
-                            width="1920"
-                            height="1080"
-                            loading="lazy"
-                            decoding="async"
-                        >
-                    </button>
-                    <button class="render-card" type="button" aria-label="Открыть рендер 7 из 7">
-                        <img
-                            src="assets/images/portfolio/renders/optimized/image_6.webp"
-                            alt="Рендер 7"
-                            width="1920"
-                            height="1080"
-                            loading="lazy"
-                            decoding="async"
-                        >
-                    </button>
+        <section class="portfolio block" id="works" aria-labelledby="works-title">
+            <div class="wrap">
+                <div class="section-bar">
+                    <h2 data-copy="works-title" id="works-title">Портфолио</h2>
+                    <div class="filters" role="group" aria-label="Показать работы" hidden>
+                        <button data-filter="featured" aria-pressed="true">Избранное</button>
+                        <button data-filter="render" aria-pressed="false">Рендеры</button>
+                        <button data-filter="model" aria-pressed="false">Модели</button>
+                        <button data-filter="animation" aria-pressed="false">Анимации</button>
                     </div>
                 </div>
-            </div>
-
-            <section class="render-pricing" aria-label="Прайс на рендеры">
-                <div class="pricing-grid">
-                    <article class="pricing-cell section-cell price-cell">
-                        <h3>Стоимость</h3>
-                        <dl class="price-list">
-                            <div>
-                                <dt>Рендер или превью</dt>
-                                <dd data-price-key="renderBase" data-price-prefix="от ">от 850 ₽</dd>
-                            </div>
-                        </dl>
-                    </article>
-
-                    <article class="pricing-cell section-cell requirements-cell">
-                        <h3>Что входит</h3>
-                        <ul class="requirements-list">
-                            <li>Один готовый рендер по согласованной идее.</li>
-                            <li>Подбор композиции, освещения и положения объектов.</li>
-                            <li>Подготовка изображения в согласованном разрешении.</li>
-                        </ul>
-                    </article>
+                <div class="gallery">
+                    <a class="work" data-kind="render" data-cover="2" data-featured href="assets/images/portfolio/renders/image_4.png">
+                        <img src="assets/images/portfolio/renders/optimized/image_4.webp" loading="lazy" alt="Персонаж держит шестерёнку на фоне редакторов кода и 3D-графики">
+                        <span class="work-icon"><svg aria-hidden="true" class="icon"><use href="#i-expand"/></svg></span>
+                        <span class="caption"><small>Рендер</small><strong data-copy="work1">За кулисами разработки</strong></span>
+                    </a>
+                    <a class="work" data-kind="animation" data-featured data-preview="assets/media/portfolio/animations/blender/previews/image_2.mp4" href="assets/media/portfolio/animations/blender/optimized/image_2.mp4">
+                        <img src="assets/images/portfolio/animations/blender/posters/image_2.webp" loading="lazy" alt="Персонажи в свете прожекторов и поезд на платформе">
+                        <span class="work-icon"><svg aria-hidden="true" class="icon"><use href="#i-play"/></svg></span>
+                        <span class="caption"><small>Анимация · Blender</small><strong data-copy="work2">Последний поезд</strong></span>
+                    </a>
+                    <a class="work plum" data-kind="model" data-featured data-preview="assets/media/portfolio/models/image_7.mp4" href="assets/media/portfolio/models/image_7.mp4">
+                        <img src="assets/images/portfolio/models/posters/image_7.webp" loading="lazy" alt="Чёрно-жёлтый блок с вентиляционными решётками">
+                        <span class="work-icon"><svg aria-hidden="true" class="icon"><use href="#i-cube"/></svg></span>
+                        <span class="caption"><small>Модель</small><strong data-copy="work3">Механизм</strong></span>
+                    </a>
+                    <a class="work" data-kind="animation" data-featured data-preview="assets/media/portfolio/animations/blender/previews/image_1.mp4" href="assets/media/portfolio/animations/blender/optimized/image_1.mp4">
+                        <img src="assets/images/portfolio/animations/blender/posters/image_1.webp" loading="lazy" alt="Три персонажа за столом">
+                        <span class="work-icon"><svg aria-hidden="true" class="icon"><use href="#i-play"/></svg></span>
+                        <span class="caption"><small>Анимация · Blender</small><strong data-copy="work4">Разговор</strong></span>
+                    </a>
+                    <a class="work" data-kind="render" data-cover="3" data-featured href="assets/images/portfolio/renders/image_6.png">
+                        <img src="assets/images/portfolio/renders/optimized/image_6.webp" loading="lazy" alt="Доска с уликами, фотографиями и красными нитями">
+                        <span class="work-icon"><svg aria-hidden="true" class="icon"><use href="#i-expand"/></svg></span>
+                        <span class="caption"><small>Рендер</small><strong data-copy="work5">Расследование</strong></span>
+                    </a>
+                    <a class="work" data-kind="model" data-featured data-preview="assets/media/portfolio/models/image_3.mp4" href="assets/media/portfolio/models/image_3.mp4">
+                        <img src="assets/images/portfolio/models/posters/image_3.webp" loading="lazy" alt="Бежевый монитор с клавиатурой">
+                        <span class="work-icon"><svg aria-hidden="true" class="icon"><use href="#i-cube"/></svg></span>
+                        <span class="caption"><small>Модель</small><strong data-copy="work6">Ретрокомпьютер</strong></span>
+                    </a>
+                    <a class="work" data-kind="render" data-cover="1" href="assets/images/portfolio/renders/image_2.png">
+                        <img src="assets/images/portfolio/renders/optimized/image_2.webp" loading="lazy" alt="Персонажи с праздничным подарком">
+                        <span class="work-icon"><svg aria-hidden="true" class="icon"><use href="#i-expand"/></svg></span>
+                        <span class="caption"><small>Рендер</small><strong data-copy="work7">День рождения</strong></span>
+                    </a>
+                    <a class="work" data-kind="render" data-cover="4" href="assets/images/portfolio/renders/image_1.png">
+                        <img src="assets/images/portfolio/renders/optimized/image_1.webp" loading="lazy" alt="Персонаж с книгой и светящимися зельями">
+                        <span class="work-icon"><svg aria-hidden="true" class="icon"><use href="#i-expand"/></svg></span>
+                        <span class="caption"><small>Рендер</small><strong data-copy="work8">Алхимия</strong></span>
+                    </a>
+                    <a class="work" data-kind="render" href="assets/images/portfolio/renders/image_5.png">
+                        <img src="assets/images/portfolio/renders/optimized/image_5.webp" loading="lazy" alt="Персонажи на фоне объёмных букв Mod Pack Jam">
+                        <span class="work-icon"><svg aria-hidden="true" class="icon"><use href="#i-expand"/></svg></span>
+                        <span class="caption"><small>Рендер</small><strong data-copy="work9">Сборка за 7 дней</strong></span>
+                    </a>
+                    <a class="work" data-kind="render" href="assets/images/portfolio/renders/image_3.png">
+                        <img src="assets/images/portfolio/renders/optimized/image_3.webp" loading="lazy" alt="Двухцветная шестерёнка на фоне персонажа">
+                        <span class="work-icon"><svg aria-hidden="true" class="icon"><use href="#i-expand"/></svg></span>
+                        <span class="caption"><small>Рендер</small><strong data-copy="work10">Шестерёнка</strong></span>
+                    </a>
+                    <a class="work" data-kind="render" href="assets/images/portfolio/renders/image_0.png">
+                        <img src="assets/images/portfolio/renders/optimized/image_0.webp" loading="lazy" alt="Портрет на фоне гор и леса">
+                        <span class="work-icon"><svg aria-hidden="true" class="icon"><use href="#i-expand"/></svg></span>
+                        <span class="caption"><small>Рендер</small><strong data-copy="work11">Селфи</strong></span>
+                    </a>
+                    <a class="work" data-kind="model" data-preview="assets/media/portfolio/models/image_0.mp4" href="assets/media/portfolio/models/image_0.mp4">
+                        <img src="assets/images/portfolio/models/posters/image_0.webp" loading="lazy" alt="Тёмный блок с большим экраном и голубой подсветкой">
+                        <span class="work-icon"><svg aria-hidden="true" class="icon"><use href="#i-cube"/></svg></span>
+                        <span class="caption"><small>Модель</small><strong data-copy="work12">Терминал</strong></span>
+                    </a>
+                    <a class="work" data-kind="model" data-preview="assets/media/portfolio/models/image_1.mp4" href="assets/media/portfolio/models/image_1.mp4">
+                        <img src="assets/images/portfolio/models/posters/image_1.webp" loading="lazy" alt="Четырёхвинтовой дрон над ящиком">
+                        <span class="work-icon"><svg aria-hidden="true" class="icon"><use href="#i-cube"/></svg></span>
+                        <span class="caption"><small>Модель</small><strong data-copy="work13">Дрон</strong></span>
+                    </a>
+                    <a class="work" data-kind="model" data-preview="assets/media/portfolio/models/image_2.mp4" href="assets/media/portfolio/models/image_2.mp4">
+                        <img src="assets/images/portfolio/models/posters/image_2.webp" loading="lazy" alt="Чёрно-белый кот в деревянной лежанке">
+                        <span class="work-icon"><svg aria-hidden="true" class="icon"><use href="#i-cube"/></svg></span>
+                        <span class="caption"><small>Модель</small><strong data-copy="work14">Кот в лежанке</strong></span>
+                    </a>
+                    <a class="work" data-kind="model" data-preview="assets/media/portfolio/models/image_4.mp4" href="assets/media/portfolio/models/image_4.mp4">
+                        <img src="assets/images/portfolio/models/posters/image_4.webp" loading="lazy" alt="Стеклянный куб с красным предметом внутри">
+                        <span class="work-icon"><svg aria-hidden="true" class="icon"><use href="#i-cube"/></svg></span>
+                        <span class="caption"><small>Модель</small><strong data-copy="work15">Витрина</strong></span>
+                    </a>
+                    <a class="work plum" data-kind="model" data-preview="assets/media/portfolio/models/image_6.mp4" href="assets/media/portfolio/models/image_6.mp4">
+                        <img src="assets/images/portfolio/models/posters/image_6.webp" loading="lazy" alt="Жёлтый механизм с квадратным окном">
+                        <span class="work-icon"><svg aria-hidden="true" class="icon"><use href="#i-cube"/></svg></span>
+                        <span class="caption"><small>Модель</small><strong data-copy="work16">Промышленный блок</strong></span>
+                    </a>
+                    <a class="work" data-kind="model" data-preview="assets/media/portfolio/models/image_5.mp4" href="assets/media/portfolio/models/image_5.mp4">
+                        <img src="assets/images/portfolio/models/posters/image_5.webp" loading="lazy" alt="Ряд кресел для сидения">
+                        <span class="work-icon"><svg aria-hidden="true" class="icon"><use href="#i-cube"/></svg></span>
+                        <span class="caption"><small>Модель</small><strong data-copy="work17">Кресла сиденья</strong></span>
+                    </a>
+                    <a class="work" data-kind="animation" data-preview="assets/media/portfolio/animations/blender/previews/image_3.mp4" href="assets/media/portfolio/animations/blender/optimized/image_3.mp4">
+                        <img src="assets/images/portfolio/animations/blender/posters/image_3.webp" loading="lazy" alt="Персонаж перед освещённой сценой">
+                        <span class="work-icon"><svg aria-hidden="true" class="icon"><use href="#i-play"/></svg></span>
+                        <span class="caption"><small>Анимация · Blender</small><strong data-copy="work18">На сцене</strong></span>
+                    </a>
+                    <a class="work plum" data-kind="animation" data-preview="assets/media/portfolio/animations/blockbench/previews/image_0.mp4" href="assets/media/portfolio/animations/blockbench/optimized/image_0.mp4">
+                        <img src="assets/images/portfolio/animations/blockbench/posters/image_0.webp" loading="lazy" alt="Зелёное существо с цветами на боку">
+                        <span class="work-icon"><svg aria-hidden="true" class="icon"><use href="#i-play"/></svg></span>
+                        <span class="caption"><small>Анимация · Blockbench</small><strong data-copy="work19">Зелёный куб</strong></span>
+                    </a>
+                    <a class="work" data-kind="animation" data-preview="assets/media/portfolio/animations/blender/previews/image_4.mp4" href="assets/media/portfolio/animations/blender/optimized/image_4.mp4">
+                        <img src="assets/images/portfolio/animations/blender/posters/image_4.webp" loading="lazy" alt="Тест движения на двухцветной модели">
+                        <span class="work-icon"><svg aria-hidden="true" class="icon"><use href="#i-play"/></svg></span>
+                        <span class="caption"><small>Анимация · Blender</small><strong data-copy="work20">Движение персонажа</strong></span>
+                    </a>
+                    <a class="work square" data-kind="animation" data-preview="assets/media/portfolio/animations/blender/previews/image_6.mp4" href="assets/media/portfolio/animations/blender/optimized/image_6.mp4">
+                        <img src="assets/images/portfolio/animations/blender/posters/frame_6.webp" loading="lazy" alt="Дрон поднимает деревянный ящик с площадки">
+                        <span class="work-icon"><svg aria-hidden="true" class="icon"><use href="#i-play"/></svg></span>
+                        <span class="caption"><small>Анимация · Blender</small><strong data-copy="work21">Подъём груза</strong></span>
+                    </a>
+                    <a class="work square" data-kind="animation" data-preview="assets/media/portfolio/animations/blender/previews/image_5.mp4" href="assets/media/portfolio/animations/blender/optimized/image_5.mp4">
+                        <img src="assets/images/portfolio/animations/blender/posters/frame_5.webp" loading="lazy" alt="Дрон сбрасывает ящик над светлой площадкой">
+                        <span class="work-icon"><svg aria-hidden="true" class="icon"><use href="#i-play"/></svg></span>
+                        <span class="caption"><small>Анимация · Blender</small><strong data-copy="work22">Сброс груза</strong></span>
+                    </a>
+                    <a class="work" data-kind="animation" data-preview="assets/media/portfolio/animations/blender/previews/image_0.mp4" href="assets/media/portfolio/animations/blender/optimized/image_0.mp4">
+                        <img src="assets/images/portfolio/animations/blender/posters/frame_0.webp" loading="lazy" alt="Волк в мастерской рядом с объёмными буквами 3D">
+                        <span class="work-icon"><svg aria-hidden="true" class="icon"><use href="#i-play"/></svg></span>
+                        <span class="caption"><small>Анимация · Blender</small><strong data-copy="work23">Анимационный ролик</strong></span>
+                    </a>
                 </div>
-
-                <p class="pricing-description">Цена согласуется и фиксируется до начала работы.</p>
-            </section>
-
+                <button class="all-works button secondary" hidden>Все работы <svg aria-hidden="true" class="icon"><use href="#i-down"/></svg></button>
+            </div>
         </section>
 
-        <section
-            class="portfolio-section tabbed-section models-section"
-            id="models"
-            aria-labelledby="models-title"
-            data-gallery
-            data-gallery-item-label="Модель"
-        >
-            <div class="category-shell" aria-hidden="true"></div>
-            <header class="category-heading">
-                <div class="category-tab">
-                    <h2 class="category-title" id="models-title">Модели</h2>
-                </div>
-                <p>
-                    Модели для Minecraft, созданные в Blockbench. К модели можно отдельно
-                    заказать анимации, в том числе под GeckoLib.
-                </p>
-            </header>
-
-            <div class="render-gallery">
-                <div
-                    class="render-strip"
-                    tabindex="0"
-                    aria-label="Горизонтальная галерея моделей"
-                >
-                    <div class="render-track">
-                    <button
-                        class="render-card"
-                        type="button"
-                        aria-label="Открыть модель 1 из 8"
-                        data-full-src="assets/media/portfolio/models/image_0.mp4"
-                        data-media-type="video"
-                    >
-                        <video
-                            src="assets/media/portfolio/models/image_0.mp4"
-                            poster="assets/images/portfolio/models/posters/image_0.webp"
-                            width="512"
-                            height="512"
-                            muted loop playsinline
-                            preload="none"
-                            aria-hidden="true"
-                        ></video>
-                    </button>
-                    <button
-                        class="render-card"
-                        type="button"
-                        aria-label="Открыть модель 2 из 8"
-                        data-full-src="assets/media/portfolio/models/image_1.mp4"
-                        data-media-type="video"
-                    >
-                        <video
-                            src="assets/media/portfolio/models/image_1.mp4"
-                            poster="assets/images/portfolio/models/posters/image_1.webp"
-                            width="512"
-                            height="512"
-                            muted loop playsinline
-                            preload="none"
-                            aria-hidden="true"
-                        ></video>
-                    </button>
-                    <button
-                        class="render-card"
-                        type="button"
-                        aria-label="Открыть модель 3 из 8"
-                        data-full-src="assets/media/portfolio/models/image_2.mp4"
-                        data-media-type="video"
-                    >
-                        <video
-                            src="assets/media/portfolio/models/image_2.mp4"
-                            poster="assets/images/portfolio/models/posters/image_2.webp"
-                            width="512"
-                            height="512"
-                            muted loop playsinline
-                            preload="none"
-                            aria-hidden="true"
-                        ></video>
-                    </button>
-                    <button
-                        class="render-card"
-                        type="button"
-                        aria-label="Открыть модель 4 из 8"
-                        data-full-src="assets/media/portfolio/models/image_3.mp4"
-                        data-media-type="video"
-                    >
-                        <video
-                            src="assets/media/portfolio/models/image_3.mp4"
-                            poster="assets/images/portfolio/models/posters/image_3.webp"
-                            width="512"
-                            height="512"
-                            muted loop playsinline
-                            preload="none"
-                            aria-hidden="true"
-                        ></video>
-                    </button>
-                    <button
-                        class="render-card"
-                        type="button"
-                        aria-label="Открыть модель 5 из 8"
-                        data-full-src="assets/media/portfolio/models/image_4.mp4"
-                        data-media-type="video"
-                    >
-                        <video
-                            src="assets/media/portfolio/models/image_4.mp4"
-                            poster="assets/images/portfolio/models/posters/image_4.webp"
-                            width="512"
-                            height="512"
-                            muted loop playsinline
-                            preload="none"
-                            aria-hidden="true"
-                        ></video>
-                    </button>
-                    <button
-                        class="render-card"
-                        type="button"
-                        aria-label="Открыть модель 6 из 8"
-                        data-full-src="assets/media/portfolio/models/image_5.mp4"
-                        data-media-type="video"
-                    >
-                        <video
-                            src="assets/media/portfolio/models/image_5.mp4"
-                            poster="assets/images/portfolio/models/posters/image_5.webp"
-                            width="512"
-                            height="512"
-                            muted loop playsinline
-                            preload="none"
-                            aria-hidden="true"
-                        ></video>
-                    </button>
-                    <button
-                        class="render-card"
-                        type="button"
-                        aria-label="Открыть модель 7 из 8"
-                        data-full-src="assets/media/portfolio/models/image_6.mp4"
-                        data-media-type="video"
-                    >
-                        <video
-                            src="assets/media/portfolio/models/image_6.mp4"
-                            poster="assets/images/portfolio/models/posters/image_6.webp"
-                            width="512"
-                            height="512"
-                            muted loop playsinline
-                            preload="none"
-                            aria-hidden="true"
-                        ></video>
-                    </button>
-                    <button
-                        class="render-card"
-                        type="button"
-                        aria-label="Открыть модель 8 из 8"
-                        data-full-src="assets/media/portfolio/models/image_7.mp4"
-                        data-media-type="video"
-                    >
-                        <video
-                            src="assets/media/portfolio/models/image_7.mp4"
-                            poster="assets/images/portfolio/models/posters/image_7.webp"
-                            width="510"
-                            height="512"
-                            muted loop playsinline
-                            preload="none"
-                            aria-hidden="true"
-                        ></video>
-                    </button>
+        <section class="services block" id="services" aria-labelledby="services-title">
+            <div class="wrap">
+                <h2 data-copy="services-title" id="services-title">Услуги и цены</h2>
+                <p class="service-hint" hidden>Выберите одну или несколько услуг для расчёта.</p>
+                <article>
+                    <h3><svg aria-hidden="true" class="icon"><use href="#i-photo"/></svg><span data-copy="renderTitle">Рендеры</span></h3>
+                    <div>
+                        <p data-copy="render">Иллюстрация или превью. Подберу композицию, свет и положение объектов. Подготовлю изображение в нужном разрешении.</p>
+                        <a href="#works" data-examples="render">Смотреть рендеры <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a>
                     </div>
-                </div>
-            </div>
-
-            <section class="render-pricing" aria-label="Заказ моделей">
-                <div class="pricing-grid">
-                    <article class="pricing-cell section-cell price-cell">
-                        <h3>Стоимость</h3>
-                        <dl class="price-list">
-                            <div>
-                                <dt>Модель в Blockbench</dt>
-                                <dd data-price-key="modelBase" data-price-prefix="от ">от 500 ₽</dd>
-                            </div>
-                        </dl>
-                    </article>
-
-                    <article class="pricing-cell section-cell requirements-cell">
-                        <h3>Можно заказать</h3>
-                        <ul class="requirements-list">
-                            <li>Предмет, декор или модель существа.</li>
-                            <li>Текстуру в стилистике Minecraft.</li>
-                            <li>Проект Blockbench для дальнейшей работы.</li>
-                            <li>Анимации для модели отдельным заказом.</li>
-                        </ul>
-                    </article>
-                </div>
-
-                <p class="pricing-description">
-                    Делаю модели для Minecraft в Blockbench.
-                    Точная стоимость определяется после оценки задачи.
-                </p>
-            </section>
-        </section>
-
-        <section
-            class="portfolio-section tabbed-section animations-section"
-            id="animations"
-            aria-labelledby="animations-title"
-            data-gallery
-            data-gallery-item-label="Анимация"
-        >
-            <div class="category-shell" aria-hidden="true"></div>
-            <header class="category-heading">
-                <div class="category-tab">
-                    <h2 class="category-title" id="animations-title">Анимации</h2>
-                </div>
-                <p>
-                    Работаю в Blender и Blockbench, включая проекты под GeckoLib.
-                    Конкретная задача и уровень детализации обсуждаются перед заказом.
-                </p>
-            </header>
-
-            <div class="render-gallery">
-                <div
-                    class="render-strip"
-                    tabindex="0"
-                    aria-label="Горизонтальная галерея анимаций"
-                >
-                    <div class="render-track">
-                    <button
-                        class="render-card"
-                        type="button"
-                        aria-label="Открыть Blender-анимацию 1 из 8"
-                        data-full-src="assets/media/portfolio/animations/blender/optimized/image_0.mp4"
-                        data-media-type="video"
-                    >
-                        <video
-                            src="assets/media/portfolio/animations/blender/previews/image_0.mp4"
-                            poster="assets/images/portfolio/animations/blender/posters/image_0.webp"
-                            width="960"
-                            height="540"
-                            muted loop playsinline
-                            preload="none"
-                            aria-hidden="true"
-                        ></video>
-                    </button>
-                    <button
-                        class="render-card"
-                        type="button"
-                        aria-label="Открыть Blender-анимацию 2 из 8"
-                        data-full-src="assets/media/portfolio/animations/blender/optimized/image_1.mp4"
-                        data-media-type="video"
-                    >
-                        <video
-                            src="assets/media/portfolio/animations/blender/previews/image_1.mp4"
-                            poster="assets/images/portfolio/animations/blender/posters/image_1.webp"
-                            width="960"
-                            height="540"
-                            muted loop playsinline
-                            preload="none"
-                            aria-hidden="true"
-                        ></video>
-                    </button>
-                    <button
-                        class="render-card"
-                        type="button"
-                        aria-label="Открыть Blender-анимацию 3 из 8"
-                        data-full-src="assets/media/portfolio/animations/blender/optimized/image_2.mp4"
-                        data-media-type="video"
-                    >
-                        <video
-                            src="assets/media/portfolio/animations/blender/previews/image_2.mp4"
-                            poster="assets/images/portfolio/animations/blender/posters/image_2.webp"
-                            width="960"
-                            height="540"
-                            muted loop playsinline
-                            preload="none"
-                            aria-hidden="true"
-                        ></video>
-                    </button>
-                    <button
-                        class="render-card"
-                        type="button"
-                        aria-label="Открыть Blender-анимацию 4 из 8"
-                        data-full-src="assets/media/portfolio/animations/blender/optimized/image_3.mp4"
-                        data-media-type="video"
-                    >
-                        <video
-                            src="assets/media/portfolio/animations/blender/previews/image_3.mp4"
-                            poster="assets/images/portfolio/animations/blender/posters/image_3.webp"
-                            width="960"
-                            height="540"
-                            muted loop playsinline
-                            preload="none"
-                            aria-hidden="true"
-                        ></video>
-                    </button>
-                    <button
-                        class="render-card"
-                        type="button"
-                        aria-label="Открыть Blender-анимацию 5 из 8"
-                        data-full-src="assets/media/portfolio/animations/blender/optimized/image_4.mp4"
-                        data-media-type="video"
-                    >
-                        <video
-                            src="assets/media/portfolio/animations/blender/previews/image_4.mp4"
-                            poster="assets/images/portfolio/animations/blender/posters/image_4.webp"
-                            width="512"
-                            height="512"
-                            muted loop playsinline
-                            preload="none"
-                            aria-hidden="true"
-                        ></video>
-                    </button>
-                    <button
-                        class="render-card"
-                        type="button"
-                        aria-label="Открыть Blender-анимацию 6 из 8"
-                        data-full-src="assets/media/portfolio/animations/blender/optimized/image_5.mp4"
-                        data-media-type="video"
-                    >
-                        <video
-                            src="assets/media/portfolio/animations/blender/previews/image_5.mp4"
-                            poster="assets/images/portfolio/animations/blender/posters/image_5.webp"
-                            width="512"
-                            height="512"
-                            muted loop playsinline
-                            preload="none"
-                            aria-hidden="true"
-                        ></video>
-                    </button>
-                    <button
-                        class="render-card"
-                        type="button"
-                        aria-label="Открыть Blender-анимацию 7 из 8"
-                        data-full-src="assets/media/portfolio/animations/blender/optimized/image_6.mp4"
-                        data-media-type="video"
-                    >
-                        <video
-                            src="assets/media/portfolio/animations/blender/previews/image_6.mp4"
-                            poster="assets/images/portfolio/animations/blender/posters/image_6.webp"
-                            width="512"
-                            height="512"
-                            muted loop playsinline
-                            preload="none"
-                            aria-hidden="true"
-                        ></video>
-                    </button>
-                    <button
-                        class="render-card"
-                        type="button"
-                        aria-label="Открыть Blockbench-анимацию 8 из 8"
-                        data-full-src="assets/media/portfolio/animations/blockbench/optimized/image_0.mp4"
-                        data-media-type="video"
-                    >
-                        <video
-                            src="assets/media/portfolio/animations/blockbench/previews/image_0.mp4"
-                            poster="assets/images/portfolio/animations/blockbench/posters/image_0.webp"
-                            width="512"
-                            height="512"
-                            muted loop playsinline
-                            preload="none"
-                            aria-hidden="true"
-                        ></video>
-                    </button>
-                    </div>
-                </div>
-            </div>
-
-            <section class="render-pricing" aria-label="Прайс на анимации">
-                <div class="pricing-grid">
-                    <article class="pricing-cell section-cell price-cell">
-                        <h3>Стоимость</h3>
-                        <dl class="price-list">
-                            <div>
-                                <dt>Базовая стоимость</dt>
-                                <dd data-price-key="animationBase">285 ₽</dd>
-                            </div>
-                            <div>
-                                <dt>Секунда анимации</dt>
-                                <dd data-price-key="animationPerSecond">15 ₽</dd>
-                            </div>
-                            <div>
-                                <dt>Разовая доплата за детализацию</dt>
-                                <dd data-price-key="animationDetailHigh" data-price-prefix="0–">0–500 ₽</dd>
-                            </div>
-                        </dl>
-                    </article>
-
-                    <article class="pricing-cell section-cell requirements-cell">
-                        <h3>Варианты заказа</h3>
-                        <ul class="requirements-list">
-                            <li>Анимационный ролик или отдельная сцена.</li>
-                            <li>Анимация для игры или Minecraft-проекта.</li>
-                            <li>Анимация для модели под GeckoLib.</li>
-                            <li>Формат результата согласуется перед началом работы.</li>
-                        </ul>
-                    </article>
-                </div>
-
-                <p class="pricing-description">
-                    Цена за одну анимацию = базовая стоимость + стоимость всех секунд + разовая доплата за детализацию.
-                </p>
-            </section>
-        </section>
-
-        <section class="contact-section tabbed-section" id="contact" aria-labelledby="contact-title calculator-title">
-            <div class="category-shell" aria-hidden="true"></div>
-            <header class="contact-heading">
-                <div class="category-tab">
-                    <h2 class="category-title" id="contact-title">Связь</h2>
-                </div>
-                <div class="category-tab">
-                    <h2 class="category-title" id="calculator-title">Калькулятор</h2>
-                </div>
-            </header>
-            <div class="contact-grid">
-                <article class="contact-card section-cell" aria-labelledby="contact-title">
-                    <p>
-                        Чтобы обсудить заказ, напишите мне удобным способом.
-                        В сообщении можно сразу приложить описание и референсы.
-                    </p>
-                    <div class="contact-links">
-                        <a class="service-contact service-telegram" href="https://t.me/bendy659" aria-label="Telegram: @bendy659">
-                            Telegram
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M21.6 3.3 3.1 10.4c-1.3.5-1.3 1.2-.2 1.6l4.7 1.5 1.8 5.5c.2.7.1 1 .7 1 .5 0 .8-.2 1.1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.8-.9l3.1-14.8c.3-1.3-.5-1.9-1.8-1.3ZM9 13l9.4-6c.5-.3.9-.1.5.3l-7.8 7.1-.3 3.4L9 13Z"/>
-                            </svg>
-                        </a>
-                        <a class="service-contact service-discord" href="https://discord.com/users/696644816649584681" aria-label="Discord: @bendy659">
-                            Discord
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path fill-rule="evenodd" d="M5.5 6.2a17 17 0 0 1 4-1.3l.5 1a14 14 0 0 1 4 0l.5-1a17 17 0 0 1 4 1.3 17 17 0 0 1 3 10 16 16 0 0 1-4.9 2.5l-1-1.5a11 11 0 0 0 2-1.1 14 14 0 0 1-11.2 0 11 11 0 0 0 2 1.1l-1 1.5a16 16 0 0 1-4.9-2.5 17 17 0 0 1 3-10ZM7.5 12.1a1.5 1.7 0 1 0 3 0 1.5 1.7 0 1 0-3 0Zm6 0a1.5 1.7 0 1 0 3 0 1.5 1.7 0 1 0-3 0Z"/>
-                            </svg>
-                        </a>
-                    </div>
-                    <p class="contact-availability">
-                        Обычно онлайн по вашему времени:
-                        <strong id="contact-availability">определяю…</strong>
-                    </p>
+                    <button class="rate" type="button" data-service="render" aria-label="Рендеры в расчёте" aria-pressed="false" disabled>от <span data-price="renderBase">850</span> ₽</button>
                 </article>
+                <article>
+                    <h3><svg aria-hidden="true" class="icon"><use href="#i-cube"/></svg><span data-copy="modelTitle">Модели</span></h3>
+                    <div>
+                        <p data-copy="model">Предметы, декор и существа в стилистике Minecraft. Можно заказать текстуру и исходный проект Blockbench. Анимацию рассчитываю отдельно.</p>
+                        <a href="#works" data-examples="model">Смотреть модели <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a>
+                    </div>
+                    <button class="rate" type="button" data-service="model" aria-label="Модели в расчёте" aria-pressed="false" disabled>от <span data-price="modelBase">500</span> ₽</button>
+                </article>
+                <article>
+                    <h3><svg aria-hidden="true" class="icon"><use href="#i-play"/></svg><span data-copy="animationTitle">Анимации</span></h3>
+                    <div>
+                        <p data-copy="animation">Ролик, игровая анимация или движение модели для GeckoLib. Работаю в Blender и Blockbench. Цена зависит от длительности и детализации.</p>
+                        <a href="#works" data-examples="animation">Смотреть анимации <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a>
+                    </div>
+                    <button class="rate" type="button" data-service="animation" aria-label="Анимации в расчёте" aria-pressed="false" disabled><span data-price="animationBase">285</span> ₽ + <span data-price="animationPerSecond">15</span> ₽/с</button>
+                </article>
+                <a class="to-estimate" href="#calculator" hidden>К расчёту <span></span><svg aria-hidden="true" class="icon"><use href="#i-down"/></svg></a>
+            </div>
+        </section>
 
-                <form class="calculator-card section-cell" id="price-calculator" aria-labelledby="calculator-title">
-                    <p class="calculator-intro">
-                        Выберите нужные услуги. Расчёт ориентировочный и не учитывает правки.
-                    </p>
-
-                    <fieldset class="calculator-service">
-                        <legend>
-                            <label>
-                                <input
-                                    type="checkbox"
-                                    name="render-enabled"
-                                    aria-controls="render-calculator-fields"
-                                    aria-expanded="false"
-                                >
-                                <span class="calculator-service-name">Рендеры</span>
-                                <span class="calculator-service-state" aria-hidden="true">Выбрать</span>
+        <section class="contact block" id="contact" aria-labelledby="contact-title">
+            <div class="wrap split">
+                <div class="contact-info">
+                    <h2 data-copy="contact-title" id="contact-title">Связаться со мной</h2>
+                    <div class="order-status" hidden></div>
+                    <p data-copy="contact">По вопросам о работах и сроках пишите в Telegram или Discord.</p>
+                    <div class="channels">
+                        <a class="social telegram" href="https://t.me/bendy659" aria-label="Написать в Telegram" target="_blank" rel="noopener"><span aria-hidden="true"></span>Telegram<svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a>
+                        <a class="social discord" href="https://discord.com/users/696644816649584681" aria-label="Написать в Discord" target="_blank" rel="noopener"><span aria-hidden="true"></span>Discord<svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a>
+                    </div>
+                    <div class="availability" hidden><svg aria-hidden="true" class="icon"><use href="#i-time"/></svg><span>Обычно онлайн по вашему времени <strong></strong></span></div>
+                </div>
+                <div class="estimate" id="calculator">
+                    <h3><svg aria-hidden="true" class="icon"><use href="#i-calculator"/></svg><span data-copy="calculatorTitle"> Калькулятор</span></h3>
+                    <p class="price-status">Для расчёта стоимости напишите мне в Telegram или Discord.</p>
+                    <form id="cost" hidden>
+                        <div class="calc-item">
+                            <label class="check">
+                                <input name="render" type="checkbox" aria-controls="render-options">
+                                <span>Рендеры</span>
+                                <span class="subtotal"></span>
                             </label>
-                        </legend>
-                        <div class="calculator-service-content" id="render-calculator-fields">
-                            <label>
-                                Количество
-                                <input type="number" name="render-count" min="1" max="20" required value="1">
-                            </label>
+                            <fieldset id="render-options" hidden disabled>
+                                <div class="quantity">Количество рендеров
+                                    <span class="stepper">
+                                        <button type="button" data-step="-1" aria-label="Уменьшить — количество рендеров"><svg aria-hidden="true" class="icon"><use href="#i-minus"/></svg></button>
+                                        <input name="renderCount" aria-label="Количество рендеров" type="number" inputmode="numeric" min="1" max="20" required value="1">
+                                        <button type="button" data-step="1" aria-label="Увеличить — количество рендеров"><svg aria-hidden="true" class="icon"><use href="#i-plus"/></svg></button>
+                                    </span>
+                                </div>
+                            </fieldset>
                         </div>
-                    </fieldset>
-
-                    <fieldset class="calculator-service">
-                        <legend>
-                            <label>
-                                <input
-                                    type="checkbox"
-                                    name="model-enabled"
-                                    aria-controls="model-calculator-fields"
-                                    aria-expanded="false"
-                                >
-                                <span class="calculator-service-name">Модели</span>
-                                <span class="calculator-service-state" aria-hidden="true">Выбрать</span>
+                        <div class="calc-item">
+                            <label class="check">
+                                <input name="model" type="checkbox" aria-controls="model-options">
+                                <span>Модели</span>
+                                <span class="subtotal"></span>
                             </label>
-                        </legend>
-                        <div class="calculator-service-content" id="model-calculator-fields">
-                            <label>
-                                Количество
-                                <input type="number" name="model-count" min="1" max="20" required value="1">
-                            </label>
+                            <fieldset id="model-options" hidden disabled>
+                                <div class="quantity">Количество моделей
+                                    <span class="stepper">
+                                        <button type="button" data-step="-1" aria-label="Уменьшить — количество моделей"><svg aria-hidden="true" class="icon"><use href="#i-minus"/></svg></button>
+                                        <input name="modelCount" aria-label="Количество моделей" type="number" inputmode="numeric" min="1" max="20" required value="1">
+                                        <button type="button" data-step="1" aria-label="Увеличить — количество моделей"><svg aria-hidden="true" class="icon"><use href="#i-plus"/></svg></button>
+                                    </span>
+                                </div>
+                            </fieldset>
                         </div>
-                    </fieldset>
-
-                    <fieldset class="calculator-service">
-                        <legend>
-                            <label>
-                                <input
-                                    type="checkbox"
-                                    name="animation-enabled"
-                                    aria-controls="animation-calculator-fields"
-                                    aria-expanded="false"
-                                >
-                                <span class="calculator-service-name">Анимация</span>
-                                <span class="calculator-service-state" aria-hidden="true">Выбрать</span>
+                        <div class="calc-item">
+                            <label class="check">
+                                <input name="animation" type="checkbox" aria-controls="animation-options">
+                                <span>Анимации</span>
+                                <span class="subtotal"></span>
                             </label>
-                        </legend>
-                        <div
-                            class="calculator-service-content calculator-fields"
-                            id="animation-calculator-fields"
-                        >
-                            <label>
-                                Количество
-                                <input type="number" name="animation-count" min="1" max="20" required value="1">
-                            </label>
-                            <label>
-                                Длительность, секунд
-                                <input type="number" name="animation-duration" min="1" max="300" required value="5">
-                            </label>
-                            <div class="calculator-detail">
-                                <label for="animation-detail">Детализация</label>
-                                <div class="calculator-detail-control">
-                                    <select id="animation-detail" name="animation-detail" aria-describedby="animation-price-formula">
-                                        <option value="0" data-price-key="animationDetailBasic" data-price-label="Базовая">Базовая · +0 ₽</option>
-                                        <option value="250" data-price-key="animationDetailMedium" data-price-label="Средняя">Средняя · +250 ₽</option>
-                                        <option value="500" data-price-key="animationDetailHigh" data-price-label="Высокая">Высокая · +500 ₽</option>
+                            <fieldset id="animation-options" hidden disabled>
+                                <div class="quantity">Количество анимаций
+                                    <span class="stepper">
+                                        <button type="button" data-step="-1" aria-label="Уменьшить — количество анимаций"><svg aria-hidden="true" class="icon"><use href="#i-minus"/></svg></button>
+                                        <input name="animationCount" aria-label="Количество анимаций" type="number" inputmode="numeric" min="1" max="20" required value="1">
+                                        <button type="button" data-step="1" aria-label="Увеличить — количество анимаций"><svg aria-hidden="true" class="icon"><use href="#i-plus"/></svg></button>
+                                    </span>
+                                </div>
+                                <label class="select-field">Назначение
+                                    <select name="purpose">
+                                        <option>Анимационный ролик</option>
+                                        <option>Игровая анимация</option>
+                                        <option>Анимация для GeckoLib</option>
                                     </select>
-                                    <button
-                                        class="calculator-help"
-                                        type="button"
-                                        aria-label="Что значит детализация"
-                                        aria-controls="animation-detail-help"
-                                        aria-describedby="animation-detail-help"
-                                        aria-expanded="false"
-                                    >?</button>
+                                </label>
+                                <div class="quantity">Секунд на одну анимацию
+                                    <span class="stepper">
+                                        <button type="button" data-step="-1" aria-label="Уменьшить — секунд на одну анимацию"><svg aria-hidden="true" class="icon"><use href="#i-minus"/></svg></button>
+                                        <input name="duration" aria-label="Секунд на одну анимацию" type="number" inputmode="numeric" min="1" max="300" required value="5">
+                                        <button type="button" data-step="1" aria-label="Увеличить — секунд на одну анимацию"><svg aria-hidden="true" class="icon"><use href="#i-plus"/></svg></button>
+                                    </span>
                                 </div>
-                                <div class="calculator-tooltip" id="animation-detail-help" role="tooltip" hidden>
-                                    <p>Чем выше детализация, тем аккуратнее движение. Возьмём ходьбу персонажа.</p>
-                                    <ul>
-                                        <li><strong>Базовая.</strong> Персонаж шагает. Нога может немного скользить по земле.</li>
-                                        <li><strong>Средняя.</strong> Исправляю заметное скольжение ног.</li>
-                                        <li><strong>Высокая.</strong> Точнее удерживаю ногу на земле и прорабатываю, как персонаж её ставит и поднимает.</li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <p class="calculator-formula" id="animation-price-formula">
-                                Цена за одну анимацию = базовая стоимость + стоимость всех секунд + разовая доплата за детализацию.
-                            </p>
+                                <label class="select-field">Детализация
+                                    <select name="detail">
+                                        <option value="animationDetailBasic">Базовая</option>
+                                        <option value="animationDetailMedium">Средняя</option>
+                                        <option value="animationDetailHigh">Высокая</option>
+                                    </select>
+                                </label>
+                                <details class="levels">
+                                    <summary>Как выбрать детализацию?</summary>
+                                    <p><b>Базовая</b> — <span data-copy="detail24">двигаются несколько элементов, траектории не требуют высокой точности.</span></p>
+                                    <p><b>Средняя</b> — <span data-copy="detail25">нужно синхронизировать несколько движений, точно поставить позу или настроить камеру.</span></p>
+                                    <p><b>Высокая</b> — <span data-copy="detail26">много одновременных движений, сложная работа камеры, точные контакты объектов.</span></p>
+                                    <p data-copy="extras">Создание модели, подготовку или исправление рига, дополнительных персонажей и полную переработку сцены оцениваю отдельно.</p>
+                                </details>
+                                <p class="formula"></p>
+                            </fieldset>
                         </div>
-                    </fieldset>
-
-                    <output class="calculator-result" id="calculator-result" for="price-calculator">
-                        Выберите услуги
-                    </output>
-                    <p class="calculator-note">
-                        Окончательная стоимость фиксируется после обсуждения задачи.
-                    </p>
-                </form>
+                        <div class="total">Ориентировочно <output aria-live="polite"></output></div>
+                        <p class="calc-note">Точную стоимость назову после обсуждения задачи.</p>
+                    </form>
+                </div>
             </div>
         </section>
     </main>
-
-    <dialog class="render-lightbox" id="render-lightbox" aria-labelledby="render-lightbox-caption">
-        <button class="lightbox-close" type="button" aria-label="Закрыть просмотр">×</button>
-        <figure>
-            <img alt="">
-            <video controls loop playsinline hidden></video>
-            <figcaption id="render-lightbox-caption"></figcaption>
-        </figure>
+    <footer>
+        <div class="wrap"><a class="brand" href="#top"><span class="mark"><svg aria-hidden="true" class="icon"><use href="#i-logo"/></svg></span>BENDY<span>659</span></a>
+        <a href="#top">Наверх <svg aria-hidden="true" class="icon"><use href="#i-down"/></svg></a></div>
+    </footer>
+    <dialog aria-labelledby="viewer-title">
+        <div class="viewer">
+            <div class="viewer-bar">
+                <div><small id="viewer-type"></small><h3 id="viewer-title"></h3></div>
+                <div class="viewer-actions">
+                    <button class="round" data-zoom aria-label="Увеличить изображение" aria-pressed="false">
+                        <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6 10h8"/><path class="vertical" d="M10 6v8"/></svg>
+                    </button>
+                    <button class="round" data-fullscreen aria-label="На весь экран" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#i-expand"/></svg></button>
+                    <button class="round" data-close aria-label="Закрыть" autofocus><svg aria-hidden="true" class="icon"><use href="#i-close"/></svg></button>
+                </div>
+            </div>
+            <div class="screen"></div>
+            <div class="player" role="group" aria-label="Управление видео" hidden>
+                <button type="button" data-play aria-label="Воспроизвести">
+                    <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4v16m8-16v16" stroke-width="4"/></svg>
+                </button>
+                <span class="player-time"></span>
+                <input type="range" min="0" max="1" value="0" step="0.01" aria-label="Позиция видео">
+                <button type="button" data-sound aria-label="Выключить звук">
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9h4l5-4v14l-5-4H3z"/>
+                        <path class="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/>
+                        <path class="silent" d="m16 10 5 5m0-5-5 5"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="viewer-controls">
+                <button class="round" data-direction="-1" aria-label="Предыдущая работа"><svg aria-hidden="true" class="icon"><use href="#i-left"/></svg></button>
+                <span aria-live="polite"></span>
+                <button class="round" data-direction="1" aria-label="Следующая работа"><svg aria-hidden="true" class="icon"><use href="#i-right"/></svg></button>
+            </div>
+        </div>
     </dialog>
 </body>
 </html>
